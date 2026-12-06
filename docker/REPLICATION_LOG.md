@@ -4,23 +4,23 @@ year: 2022
 repo: rbdlabhaifa__Newton-PnP
 url: https://github.com/rbdlabhaifa/Newton-PnP
 commit: c0f072a
-paper: Newton-PnP: Real-time Visual Navigation for Autonomous Toy-Drones
+paper: "Newton-PnP: Real-time Visual Navigation for Autonomous Toy-Drones"
 languages: C++
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/bench.cpp, docker/CMakeLists.txt, docker/run_demo.sh
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: synthetic (paper's webcam/Tello ArUco+OptiTrack datasets not released)
 demo: upstream ./NPnP example, then synthetic benchmark (12 pts, noise 0..10 px, 100 trials/level) of Newton-PnP vs OpenCV ITERATIVE/EPNP/EPNP+LM/SQPNP
 run_command: docker build --progress=plain -t osrr/rbdlabhaifa__newton-pnp:demo . && docker run --rm --name osrr_npnp osrr/rbdlabhaifa__newton-pnp:demo
 result: success
-result_detail: Newton-PnP exact at 0 noise, 0 failures in 1100 trials; at 10 px median rot err 1.88 deg = SQPnP 1.88 (same global optimum), EPnP 2.43, ITERATIVE 2.06; but ~8 ms/call vs 30-60 us SQPnP/EPnP (host load ~15); [demo] RESULT: PASS
+result_detail: "Newton-PnP exact at 0 noise, 0 failures in 1100 trials; at 10 px median rot err 1.88 deg = SQPnP 1.88 (same global optimum), EPnP 2.43, ITERATIVE 2.06; but ~8 ms/call vs 30-60 us SQPnP/EPnP (host load ~15); [demo] RESULT: PASS"
 fixes: DualVar.h uses std::optional without <optional> (GCC 11) -> build with CMAKE_CXX_FLAGS="-include optional"; added benchmark program (upstream has only a 7-point hard-coded example)
 image_size: 1.38 GB
 build_minutes: 1.5
 work_minutes: 20
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
