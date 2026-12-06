@@ -102,7 +102,8 @@ Comparison with the paper:
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2022/repos/rbdlabhaifa__Newton-PnP
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/rbdlabhaifa__Newton-PnP.git
+cd rbdlabhaifa__Newton-PnP
 docker build --progress=plain -t osrr/rbdlabhaifa__newton-pnp:demo .
 docker run --rm --name osrr_npnp osrr/rbdlabhaifa__newton-pnp:demo
 docker run --rm --name osrr_npnp -e TRIALS=200 -e NPTS=50 -e SEED=1 osrr/rbdlabhaifa__newton-pnp:demo
